@@ -1,0 +1,70 @@
+{
+ "spec": {
+  "n": 13,
+  "title": "Startup share pricing and deal radar",
+  "question": "A startup raises at '$150 million'. What are the founders' shares really worth?",
+  "hard": "It uses the option method that valuers use for tax and audits, solved backwards from the last round, with the payout rules of each investor.",
+  "methods": [
+   "breakpoint analysis",
+   "option-pricing backsolve",
+   "payouts tested on random cap tables",
+   "heavy-tailed fund returns"
+  ],
+  "ai": "AI sorts new SEC filings into startups, funds and property deals, with a silence rule. Two people mark 100 names, and PPI turns that into an honest count of Miami startups."
+ },
+ "data_until": "2026-12-20",
+ "estimates": [
+  {
+   "name": "Common share discount to the newest round",
+   "value": 0.3333868715110142,
+   "low": 0.14738698936657135,
+   "high": 0.4891858380282633,
+   "how": "35 risk and timing cases"
+  },
+  {
+   "name": "Share of Miami notices that look like startups",
+   "value": 0.14646464646464646,
+   "low": 0.10395370638779888,
+   "high": 0.20243259889366955,
+   "how": "198 notices, name filter"
+  }
+ ],
+ "luck": [
+  {
+   "name": "Notices that aren't funds differ from half",
+   "p": 3.011871054493938e-41,
+   "reading": "39 of 299 filings"
+  }
+ ],
+ "attacks": [
+  {
+   "name": "Sale is expected in two years, not four",
+   "before": 0.3333868715110142,
+   "after": 0.4557448721126577,
+   "reading": "less time to grow"
+  },
+  {
+   "name": "Half the usual risk",
+   "before": 0.3333868715110142,
+   "after": 0.3986667623803365,
+   "reading": "a calmer business"
+  },
+  {
+   "name": "Newest investors get twice their money first",
+   "before": 0.3333868715110142,
+   "after": 0.38531281797730355,
+   "reading": "a harsh term"
+  }
+ ],
+ "decision": "Value the founders' shares 33% below the headline price: the company said to be worth $150 million is worth about $111 million once each investor's rights count.",
+ "predictions": [
+  {
+   "project": "13",
+   "question": "Form D notices mentioning Miami filed in January 2027",
+   "low": 134,
+   "high": 230,
+   "resolves": "2027-02-02",
+   "source": "SEC full-text search, forms D and D/A"
+  }
+ ]
+}

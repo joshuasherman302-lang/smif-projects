@@ -1,0 +1,100 @@
+{
+ "spec": {
+  "n": 24,
+  "title": "Risk limits that survive regime change",
+  "question": "Which daily loss limit keeps its promise in every decade, and how bad are the days beyond it?",
+  "hard": "Five methods make a promise every day for 25 years. Each must pass tests on how often, how bunched and how large its misses are.",
+  "methods": [
+   "filtered historical simulation",
+   "extreme value theory for the tail",
+   "tests of count, bunching and size",
+   "joint score for limit and shortfall"
+  ],
+  "ai": "AI explains today's number to a non-expert and is marked on whether it says 'can't lose more than', the classic false claim. It also reviews 132 code snippets for hidden look-ahead."
+ },
+ "data_until": "2026-10-30",
+ "estimates": [
+  {
+   "name": "Days beyond the 1% limit, 'scaled history', %",
+   "value": 1.0578069129916567,
+   "low": 0.8045292014302742,
+   "high": 1.3259833134684147,
+   "how": "21-day blocks"
+  },
+  {
+   "name": "Size of a miss against what was forecast",
+   "value": 1.0487208589311579,
+   "low": 0.9747338621995344,
+   "high": 1.1295223505526466,
+   "how": "1.00 is honest"
+  }
+ ],
+ "luck": [
+  {
+   "name": "'bell curve' keeps the 1% promise",
+   "p": 3.7725133114250867e-19,
+   "reading": "154 misses, 67 promised"
+  },
+  {
+   "name": "'fast bell curve' keeps the 1% promise",
+   "p": 2.27535268587196e-13,
+   "reading": "137 misses, 67 promised"
+  },
+  {
+   "name": "'history' keeps the 1% promise",
+   "p": 4.386912170894662e-06,
+   "reading": "110 misses, 67 promised"
+  },
+  {
+   "name": "'scaled history' keeps the 1% promise",
+   "p": 1.0,
+   "reading": "71 misses, 67 promised"
+  },
+  {
+   "name": "'extreme value' keeps the 1% promise",
+   "p": 1.0,
+   "reading": "66 misses, 67 promised"
+  },
+  {
+   "name": "'scaled history' misses come in bunches",
+   "p": 0.0009182641045100146,
+   "reading": "low means they still do"
+  },
+  {
+   "name": "'scaled history' scores better than plain history",
+   "p": 0.001373868519363234,
+   "reading": "t = 3.2"
+  }
+ ],
+ "attacks": [
+  {
+   "name": "Worst five-year stretch",
+   "before": 1.0578069129916567,
+   "after": 1.2718600953895072,
+   "reading": "starting 2010"
+  },
+  {
+   "name": "The 2007 to 2009 crisis",
+   "before": 1.0578069129916567,
+   "after": 0.992063492063492,
+   "reading": "the crisis alone"
+  },
+  {
+   "name": "Use a bell curve instead",
+   "before": 1.0578069129916567,
+   "after": 2.294398092967819,
+   "reading": "the textbook method"
+  }
+ ],
+ "decision": "Set limits with 'scaled history': it was beaten on 1.06% of 6,712 days against a promise of 1%, while the bell curve was beaten on 2.29%.",
+ "predictions": [
+  {
+   "project": "24",
+   "question": "2-year Treasury yield on 29 January 2027, %",
+   "low": 4.57,
+   "high": 5.19,
+   "resolves": "2027-01-29",
+   "source": "US Treasury daily par yield curve"
+  }
+ ]
+}

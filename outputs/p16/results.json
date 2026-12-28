@@ -1,0 +1,70 @@
+{
+ "spec": {
+  "n": 16,
+  "title": "Retirement plan that adjusts itself",
+  "question": "Does a plan that cuts spending after bad years beat a fixed plan, once tax is counted?",
+  "hard": "Every plan is judged on the same 20,000 lives, after tax, with the past made worse on purpose.",
+  "methods": [
+   "paired simulation",
+   "spending guardrails",
+   "policy search over 125 plans",
+   "block-length and lower-return stress"
+  ],
+  "ai": "AI writes the client letter, a second AI hunts for promises and advice, and code rejects any number that isn't in the plan. People mark 100 claims."
+ },
+ "data_until": "2025-12-31",
+ "estimates": [
+  {
+   "name": "Gain in steady spending from the best plan",
+   "value": 0.24787536029052992,
+   "low": 0.24327341097584324,
+   "high": 0.2532649261607477,
+   "how": "20,000 new lives, paired"
+  },
+  {
+   "name": "Chance the fixed plan's money lasts to 95",
+   "value": 0.95035,
+   "low": 0.8860754835396585,
+   "high": 0.9780126885959752,
+   "how": "only 98 real years exist, so the range is wide"
+  }
+ ],
+ "luck": [
+  {
+   "name": "The best plan wins in more lives than not",
+   "p": 0.0,
+   "reading": "90% of lives"
+  }
+ ],
+ "attacks": [
+  {
+   "name": "Stocks earn two points less",
+   "before": 0.24787536029052992,
+   "after": 0.10194029371461899,
+   "reading": "a poorer future"
+  },
+  {
+   "name": "Draw single years, not five-year blocks",
+   "before": 0.24787536029052992,
+   "after": 0.23584472688465663,
+   "reading": "bad spells broken up"
+  },
+  {
+   "name": "Chance the fixed plan lasts, if stocks earn less",
+   "before": 0.95035,
+   "after": 0.8576,
+   "reading": "the number clients fixate on"
+  }
+ ],
+ "decision": "Start at $86,000 a year with 80% in stocks, and change spending by 20% when the guardrail is hit. It is worth 25% more than the fixed plan.",
+ "predictions": [
+  {
+   "project": "16",
+   "question": "S&P 500 total return for 2026, % (Damodaran's January 2027 table)",
+   "low": 7.8,
+   "high": 11.8,
+   "resolves": "2027-01-31",
+   "source": "Damodaran, historical returns page"
+  }
+ ]
+}

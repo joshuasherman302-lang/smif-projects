@@ -1,0 +1,70 @@
+{
+ "spec": {
+  "n": 10,
+  "title": "Portfolio lab that counts its own attempts",
+  "question": "After trying 60 rules on 49 industries, is the best one better than splitting money equally?",
+  "hard": "The winner is charged for every rule that was tried, and must survive data it wasn't picked on.",
+  "methods": [
+   "risk parity and hierarchical risk parity",
+   "shrunk covariance",
+   "trading costs",
+   "deflated Sharpe ratio and probability of overfitting"
+  ],
+  "ai": "An AI agent may propose new rules as code, but each one runs in a sandbox, is checked for looking ahead, and adds to the count that the winner must pay for."
+ },
+ "data_until": "2026-10-01",
+ "estimates": [
+  {
+   "name": "Winner's Sharpe less equal weight",
+   "value": 0.11148683943046134,
+   "low": 0.026056674119607288,
+   "high": 0.1868884390848504,
+   "how": "one-year blocks"
+  },
+  {
+   "name": "Chance the winner was picked by luck",
+   "value": 0.14285714285714285,
+   "low": 0.07948941717066597,
+   "high": 0.2433841988366675,
+   "how": "70 ways to split the history"
+  }
+ ],
+ "luck": [
+  {
+   "name": "Winner beats equal weight after counting 60 tries",
+   "p": 0.7154394272818495,
+   "reading": "not proven"
+  }
+ ],
+ "attacks": [
+  {
+   "name": "Pick on the first half, judge on the second",
+   "before": 0.11148683943046134,
+   "after": 0.06101109376367997,
+   "reading": "momentum, plain, 90m, every 3m"
+  },
+  {
+   "name": "Costs five times higher",
+   "before": 0.11148683943046134,
+   "after": 0.027398951219536283,
+   "reading": "0.5% a trade"
+  },
+  {
+   "name": "Use the middle rule, not the best",
+   "before": 0.11148683943046134,
+   "after": 0.014717833774927636,
+   "reading": "no cherry-picking"
+  }
+ ],
+ "decision": "Split the money equally and keep the rest as research: the best of 60 rules led by 0.11, but the chance it was picked by luck is 14%.",
+ "predictions": [
+  {
+   "project": "10",
+   "question": "S&P 500 fund (SPY) closing price on 29 January 2027, $",
+   "low": 705.6,
+   "high": 785.6,
+   "resolves": "2027-01-29",
+   "source": "any price site, closing price"
+  }
+ ]
+}

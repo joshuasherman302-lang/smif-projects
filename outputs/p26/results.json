@@ -1,0 +1,77 @@
+{
+ "spec": {
+  "n": 26,
+  "title": "Insurance pricing, reserves and the 1-in-100 flood",
+  "question": "What should drivers pay, and how bad could one Miami flood year be?",
+  "hard": "It joins three jobs actuaries keep apart, and gives an honest range for a flood year worse than any on record.",
+  "methods": [
+   "Tweedie pricing with a boosted rival",
+   "Mack's reserve error, checked against published figures",
+   "extreme value model of flood years",
+   "reinsurance layer pricing"
+  ],
+  "ai": "AI explains a price rise to a customer from the model's own reasons, and is marked on whether it invents a reason or names one the law forbids."
+ },
+ "data_until": "2026-11-16",
+ "estimates": [
+  {
+   "name": "Miami-Dade flood year, 1 in 100, $ millions of today",
+   "value": 626.0597530391746,
+   "low": 136.49884848426896,
+   "high": 2013.7713012616116,
+   "how": "400 redrawn histories"
+  },
+  {
+   "name": "Pricing: how well it sorts drivers (Gini)",
+   "value": 0.30295074029224556,
+   "low": 0.23558682992901334,
+   "high": 0.3605757776016977,
+   "how": "50,000 unseen policies"
+  },
+  {
+   "name": "Reserve on the classic triangle",
+   "value": 18680855.6119243,
+   "low": 13884549.684688358,
+   "high": 23477161.539160244,
+   "how": "Mack's formula"
+  }
+ ],
+ "luck": [
+  {
+   "name": "Blend sorts drivers better than the line alone",
+   "p": 0.005,
+   "reading": "lead 0.023"
+  }
+ ],
+ "attacks": [
+  {
+   "name": "Forget the worst year (1992)",
+   "before": 626.0597530391746,
+   "after": 759.0774587181974,
+   "reading": "the answer jumps when one year changes, so treat it as rough"
+  },
+  {
+   "name": "Only years since 2000",
+   "before": 626.0597530391746,
+   "after": 1229.5340601994703,
+   "reading": "newer buildings and policies"
+  },
+  {
+   "name": "Use a bell curve",
+   "before": 626.0597530391746,
+   "after": 212.32086137608204,
+   "reading": "dangerously low"
+  }
+ ],
+ "decision": "Buy flood protection above $91 million a year: a 1-in-100 year is about $626 million, but the data allow anything from $136 to $2,014 million.",
+ "predictions": [
+  {
+   "project": "26",
+   "question": "Miami-Dade flood claims paid for 2026 losses, $ millions (FEMA, by June 2027)",
+   "low": 0.5,
+   "high": 69.5,
+   "resolves": "2027-06-30",
+   "source": "OpenFEMA NFIP claims v3"
+  }
+ ]
+}

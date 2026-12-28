@@ -1,0 +1,82 @@
+{
+ "spec": {
+  "n": 21,
+  "title": "Exam for AI that reads accounts",
+  "question": "Before you trust any AI with a balance sheet, how good is a reader that isn't AI at all?",
+  "hard": "It builds the baseline an AI has to beat, names five kinds of mistake, and catches errors with accounting rules even when nobody knows the right answer.",
+  "methods": [
+   "table reader built from rules",
+   "error types: digit, scale, sign, year, line",
+   "accounting identities as lie detectors",
+   "XBRL facts as the answer key"
+  ],
+  "ai": "Each AI gets the same pages, must return number, unit, page and exact words, and is scored by passage as well as by page. Scale errors are counted apart, because they look right."
+ },
+ "data_until": "2026-12-27",
+ "estimates": [
+  {
+   "name": "Rule-based reader: share exactly right",
+   "value": 0.4916158536585366,
+   "low": 0.46462841209345584,
+   "high": 0.5186522484659726,
+   "how": "1312 questions, true SEC numbers"
+  },
+  {
+   "name": "Planted mistakes caught by accounting rules",
+   "value": 0.5772357723577236,
+   "low": 0.5147817128148371,
+   "high": 0.6373147413900344,
+   "how": "246 planted mistakes"
+  }
+ ],
+ "luck": [
+  {
+   "name": "Rules flag planted mistakes more than true accounts",
+   "p": 2.3028307291912437e-159,
+   "reading": "false alarms 2%"
+  }
+ ],
+ "attacks": [
+  {
+   "name": "Catch rate for wrong scale",
+   "before": 0.5772357723577236,
+   "after": 0.6219512195121951,
+   "reading": "thousands read as millions"
+  },
+  {
+   "name": "Catch rate for wrong sign",
+   "before": 0.5772357723577236,
+   "after": 0.6707317073170732,
+   "reading": "a loss read as a profit"
+  },
+  {
+   "name": "Catch rate for a 9% digit slip",
+   "before": 0.5772357723577236,
+   "after": 0.43902439024390244,
+   "reading": "the quiet, dangerous one"
+  },
+  {
+   "name": "Reader when the header is cut off",
+   "before": 0.4916158536585366,
+   "after": 0.0,
+   "reading": "right digits, wrong scale"
+  },
+  {
+   "name": "Reader when the older year comes first",
+   "before": 0.4916158536585366,
+   "after": 0.039634146341463415,
+   "reading": "it reads last year's number"
+  }
+ ],
+ "decision": "Don't let AI fill a model unchecked. It must beat 49%, the score of simple rules, and pass the accounting checks, which catch 58% of planted mistakes.",
+ "predictions": [
+  {
+   "project": "21",
+   "question": "World Kinect revenue for full year 2026, $ billions",
+   "low": 43.3,
+   "high": 47.9,
+   "resolves": "2027-03-05",
+   "source": "World Kinect 10-K for 2026"
+  }
+ ]
+}

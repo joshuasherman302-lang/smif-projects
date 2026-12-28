@@ -1,0 +1,70 @@
+{
+ "spec": {
+  "n": 17,
+  "title": "Credit score with a full validation file",
+  "question": "Is a more powerful credit model worth it once it must explain itself and treat people fairly?",
+  "hard": "It is validated the way US bank regulators now expect: a rival model, real outcomes, limits, and a search for a fairer model that is just as good.",
+  "methods": [
+   "points scorecard",
+   "monotonic boosting as the rival",
+   "calibration",
+   "search for less unequal models"
+  ],
+  "ai": "AI writes rejection letters from reason codes. Code checks each letter names the true top reasons and no banned one, and two people mark 100 for clarity."
+ },
+ "data_until": "2005-10-31",
+ "estimates": [
+  {
+   "name": "Scorecard AUC on unseen people",
+   "value": 0.7387980081885023,
+   "low": 0.7274733881064649,
+   "high": 0.7502249519681617,
+   "how": "10,500 people"
+  },
+  {
+   "name": "Extra AUC from the stronger model",
+   "value": 0.01482292525821427,
+   "low": 0.011753026993820975,
+   "high": 0.018069493618943982,
+   "how": "same people, paired"
+  }
+ ],
+ "luck": [
+  {
+   "name": "The stronger model's lead",
+   "p": 0.0033333333333333335,
+   "reading": "share of redraws where it had no lead"
+  }
+ ],
+ "attacks": [
+  {
+   "name": "Only people under 30",
+   "before": 0.7387980081885023,
+   "after": 0.7540816617278322,
+   "reading": "a group it saw less"
+  },
+  {
+   "name": "Take away the payment history",
+   "before": 0.7387980081885023,
+   "after": 0.6183959333664331,
+   "reading": "new customers"
+  },
+  {
+   "name": "Fairness if 'used' is dropped",
+   "before": 0.9654973839165734,
+   "after": 0.9676014818260698,
+   "reading": "AUC becomes 0.739"
+  }
+ ],
+ "decision": "Use the points scorecard. The stronger model adds only 0.015 of AUC, and the card can give every rejected person two true reasons.",
+ "predictions": [
+  {
+   "project": "17",
+   "question": "Capital One (COF) closing price on 29 January 2027, $",
+   "low": 153.2,
+   "high": 195.2,
+   "resolves": "2027-01-29",
+   "source": "any price site, closing price"
+  }
+ ]
+}

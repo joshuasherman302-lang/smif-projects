@@ -1,0 +1,76 @@
+{
+ "spec": {
+  "n": 22,
+  "title": "Audit sample with a dollar guarantee",
+  "question": "After opening 150 of 50,000 payments, how much could still be wrong in the rest?",
+  "hard": "Someone else hides the errors: the detector is designed on one kind of fraud and tested on three it was never told about.",
+  "methods": [
+   "dollar-unit sampling",
+   "Stringer bound on total error",
+   "rules, oddness model and a blend",
+   "blind tests with unseen fraud types"
+  ],
+  "ai": "AI writes a neutral question for each flagged payment. A second AI checks for accusing words, and people mark 100 for tone and usefulness."
+ },
+ "data_until": "2025-12-31",
+ "estimates": [
+  {
+   "name": "Planted errors found by 'model' when opening 5%",
+   "value": 0.29500000000000004,
+   "low": 0.2644384817649496,
+   "high": 0.3275208574793776,
+   "how": "five blind rounds"
+  },
+  {
+   "name": "How often the dollar limit was honest",
+   "value": 1.0,
+   "low": 0.9904877056657035,
+   "high": 1.0,
+   "how": "400 repeat audits"
+  }
+ ],
+ "luck": [
+  {
+   "name": "Finds more than opening payments at random",
+   "p": 5.754057066042466e-111,
+   "reading": "random would find 5%"
+  }
+ ],
+ "attacks": [
+  {
+   "name": "Exact copies",
+   "before": 0.29500000000000004,
+   "after": 0.265,
+   "reading": "the easy kind"
+  },
+  {
+   "name": "Copies with a changed name and amount",
+   "before": 0.29500000000000004,
+   "after": 0.15,
+   "reading": "a careful thief"
+  },
+  {
+   "name": "New shell companies",
+   "before": 0.29500000000000004,
+   "after": 0.06,
+   "reading": "looks like a normal new vendor"
+  },
+  {
+   "name": "Use only the written rules",
+   "before": 0.29500000000000004,
+   "after": 0.18624999999999997,
+   "reading": "no machine learning"
+  }
+ ],
+ "decision": "Sign off only with a stated limit: from 150 payments we can say, with 95% confidence, that errors are below $204 million of $4,983 million.",
+ "predictions": [
+  {
+   "project": "22",
+   "question": "8-Ks withdrawing past accounts filed in January 2027",
+   "low": 7,
+   "high": 37,
+   "resolves": "2027-02-02",
+   "source": "SEC full-text search: 'should no longer be relied upon'"
+  }
+ ]
+}

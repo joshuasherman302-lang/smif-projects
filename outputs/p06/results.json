@@ -1,0 +1,76 @@
+{
+ "spec": {
+  "n": 6,
+  "title": "DCF engine that is tested on its own past",
+  "question": "What is Watsco worth, and did this method predict anything over the last ten years?",
+  "hard": "The same valuation is run on nine companies for past years, seeing only what was filed then.",
+  "methods": [
+   "every owner, share and stock payment counted",
+   "50,000 linked scenarios",
+   "point-in-time backtest",
+   "reverse DCF"
+  ],
+  "ai": "AI plays a hostile valuation reviewer in a two-round debate, may use only your table, and each objection is priced by the model before you accept it."
+ },
+ "data_until": "2026-12-24",
+ "estimates": [
+  {
+   "name": "Watsco, $ a share",
+   "value": 221.2445359037261,
+   "low": 144.14007801580144,
+   "high": 340.6516756685759,
+   "how": "50,000 linked scenarios"
+  },
+  {
+   "name": "Did past upside predict returns? (rank link)",
+   "value": 0.033277310924369745,
+   "low": -0.3881132585721618,
+   "high": 0.3621125767828658,
+   "how": "50 past valuations, in company blocks"
+  }
+ ],
+ "luck": [
+  {
+   "name": "Past upside and later returns",
+   "p": 0.8215892053973014,
+   "reading": "no proven skill"
+  }
+ ],
+ "attacks": [
+  {
+   "name": "Forget the outside owners",
+   "before": 221.2445359037261,
+   "after": 258.9412017032165,
+   "reading": "our first mistake"
+  },
+  {
+   "name": "Use the average share count",
+   "before": 221.2445359037261,
+   "after": 237.26446703947056,
+   "reading": "our second"
+  },
+  {
+   "name": "Ignore stock pay",
+   "before": 221.2445359037261,
+   "after": 235.55052468121963,
+   "reading": "the usual shortcut"
+  },
+  {
+   "name": "Rates one point higher",
+   "before": 221.2445359037261,
+   "after": 191.78577377224514,
+   "reading": "real risk"
+  }
+ ],
+ "decision": "Do not buy Watsco on this model: it says $221 against a price of $281, and the price needs growth to start at 14%.",
+ "predictions": [
+  {
+   "project": "06",
+   "question": "Watsco revenue for full year 2026, $ billions",
+   "low": 7.29,
+   "high": 7.59,
+   "resolves": "2027-03-01",
+   "source": "Watsco 10-K for 2026"
+  }
+ ]
+}

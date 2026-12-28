@@ -1,0 +1,70 @@
+{
+ "spec": {
+  "n": 20,
+  "title": "Cash desk with a tested safety buffer",
+  "question": "How much cash must be kept ready so that a shortfall happens once in twenty quarters?",
+  "hard": "It forecasts a range and not a number, then chooses which Treasury bills to buy so that even the bad path is covered.",
+  "methods": [
+   "tax-calendar regression",
+   "quantile forecasts tested out of sample",
+   "bill ladder by linear programming",
+   "three rival forecasts from over 160 start dates"
+  ],
+  "ai": "AI drafts answers for investors from approved facts, a second AI looks for anything that sounds like a forecast or promise, and people mark 100 claims."
+ },
+ "data_until": "2026-12-25",
+ "estimates": [
+  {
+   "name": "Buffer for the worst 1 quarter in 20, $ billions",
+   "value": 357.0167,
+   "low": 196.18200000000004,
+   "high": 499.2299,
+   "how": "13-week blocks"
+  },
+  {
+   "name": "Error removed by the tax calendar, $ billions",
+   "value": -1.5056142145253695,
+   "low": -9.640045259794302,
+   "high": 5.8053722683039455,
+   "how": "13-week blocks"
+  }
+ ],
+ "luck": [
+  {
+   "name": "Tax calendar beats 'no change'",
+   "p": 0.711340927409751,
+   "reading": "t = -0.4 from 163 overlapping starts"
+  }
+ ],
+ "attacks": [
+  {
+   "name": "Set the buffer on the first half only",
+   "before": 357.0167,
+   "after": 422.25100000000003,
+   "reading": "it was then breached 0% of the time, against 5% promised"
+  },
+  {
+   "name": "Forecast with last year's weeks",
+   "before": 106.03435724398302,
+   "after": 157.12051911278908,
+   "reading": "average miss: sounds sensible, does worse"
+  },
+  {
+   "name": "Interest on $50m if all kept in the bank, $m",
+   "before": 0.42842364985292025,
+   "after": 0.0625,
+   "reading": "the cost of doing nothing"
+  }
+ ],
+ "decision": "For the US Treasury's account, hold $357 billion ready and put the rest in bills. Don't pay for a clever forecast: none has been shown to beat 'no change'.",
+ "predictions": [
+  {
+   "project": "20",
+   "question": "US Treasury cash balance on 29 January 2027, $ billions",
+   "low": 743,
+   "high": 1010,
+   "resolves": "2027-01-30",
+   "source": "Daily Treasury Statement, closing balance"
+  }
+ ]
+}

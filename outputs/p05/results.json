@@ -1,0 +1,70 @@
+{
+ "spec": {
+  "n": 5,
+  "title": "Filing assistant that knows when it doesn't know",
+  "question": "Can an assistant find the exact page, and stay silent when the answer isn't there?",
+  "hard": "Three search methods are fused, tested on 150 expert questions, and given a promise: a measured limit on how often it answers when it shouldn't.",
+  "methods": [
+   "BM25 written from scratch",
+   "meaning search",
+   "reciprocal rank fusion",
+   "a silence rule set on held-out questions"
+  ],
+  "ai": "Full loop: search, answer with an exact quote, check the quote by code, ask five times and stay silent unless four agree. Page-level and passage-level accuracy are reported apart."
+ },
+ "data_until": "2026-12-27",
+ "estimates": [
+  {
+   "name": "Right page in the top five",
+   "value": 0.78,
+   "low": 0.7071769001714163,
+   "high": 0.8388397629824609,
+   "how": "Wilson, 150 questions"
+  },
+  {
+   "name": "Wrong page shown with confidence",
+   "value": 0.05333333333333334,
+   "low": 0.020933427746654326,
+   "high": 0.12925987153798557,
+   "how": "silence rule on 75 unseen questions, it answers 13%"
+  }
+ ],
+ "luck": [
+  {
+   "name": "Three methods beat the best single one",
+   "p": 0.7744140625,
+   "reading": "5 questions gained, 7 lost"
+  }
+ ],
+ "attacks": [
+  {
+   "name": "Delete every third word",
+   "before": 0.78,
+   "after": 0.64,
+   "reading": "sloppy users"
+  },
+  {
+   "name": "Hide the company name",
+   "before": 0.78,
+   "after": 0.6933333333333334,
+   "reading": "it leans on the name"
+  },
+  {
+   "name": "Demand the first result",
+   "before": 0.78,
+   "after": 0.36666666666666664,
+   "reading": "the number to quote"
+  }
+ ],
+ "decision": "Use it to find pages, never to give final answers: the right page is in the top five 78% of the time but first only 37%.",
+ "predictions": [
+  {
+   "project": "05",
+   "question": "IPO prospectuses (424B4) filed in January 2027",
+   "low": 11,
+   "high": 48,
+   "resolves": "2027-02-02",
+   "source": "SEC full-text search: 'initial public offering'"
+  }
+ ]
+}

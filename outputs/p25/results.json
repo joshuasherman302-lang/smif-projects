@@ -1,0 +1,70 @@
+{
+ "spec": {
+  "n": 25,
+  "title": "Laundering hunt against smart criminals",
+  "question": "Does the detector still work when launderers slow down, take bigger cuts and mix methods?",
+  "hard": "The criminals adapt. The model trains on lazy ones, then faces careful ones, and is retrained against its own failures.",
+  "methods": [
+   "time-ordered money-flow features",
+   "ring, fan and layered schemes",
+   "adversarial training",
+   "tests on schemes never seen in training"
+  ],
+  "ai": "An AI investigator gets each alert's payments and tools to look one step further, then writes a neutral note. Two people mark 100 notes, and the true answer is known."
+ },
+ "data_until": "2026-12-27",
+ "estimates": [
+  {
+   "name": "Top 100 alerts that are right, against expert launderers",
+   "value": 0.975,
+   "low": 0.9545984121283544,
+   "high": 0.986364908254064,
+   "how": "four worlds the model never saw"
+  },
+  {
+   "name": "Same, for a scheme it was never shown",
+   "value": 0.7249999999999999,
+   "low": 0.6792581922605757,
+   "high": 0.7664612752889909,
+   "how": "by chance 6%"
+  }
+ ],
+ "luck": [
+  {
+   "name": "Better than picking accounts at random",
+   "p": 1.394034476183715e-255,
+   "reading": "random would be right 20% of the time"
+  }
+ ],
+ "attacks": [
+  {
+   "name": "Lazy launderers, first model",
+   "before": 0.975,
+   "after": 0.9675,
+   "reading": "the easy test most projects stop at"
+  },
+  {
+   "name": "Expert launderers, first model",
+   "before": 0.975,
+   "after": 0.5225,
+   "reading": "what happens when criminals adapt"
+  },
+  {
+   "name": "Amounts only, no network",
+   "before": 0.975,
+   "after": 0.5075000000000001,
+   "reading": "is the network needed?"
+  }
+ ],
+ "decision": "Retrain the model on its own failures every month and keep people checking: it reached 98% on careful launderers, but only 72% on a scheme it had never seen.",
+ "predictions": [
+  {
+   "project": "25",
+   "question": "8-Ks mentioning anti-money laundering filed in January 2027",
+   "low": 280,
+   "high": 468,
+   "resolves": "2027-02-02",
+   "source": "SEC full-text search: 'anti-money laundering'"
+  }
+ ]
+}

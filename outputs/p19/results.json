@@ -1,0 +1,70 @@
+{
+ "spec": {
+  "n": 19,
+  "title": "Company-wide forecasting contest",
+  "question": "Does any forecasting method beat 'last year plus recent growth' across many companies?",
+  "hard": "Five methods compete on 25 companies, every range is tested, and the finance note is generated only from numbers that add up.",
+  "methods": [
+   "pooled model learned across companies",
+   "conformal ranges by company",
+   "Diebold-Mariano test clustered by quarter",
+   "price, volume and mix bridge"
+  ],
+  "ai": "AI forecasts 100 companies whose names are hidden, so it can't recall the answer. Its miss is compared with the best simple method on the same quarters."
+ },
+ "data_until": "2026-11-22",
+ "estimates": [
+  {
+   "name": "Miss removed by 'learned', points of growth",
+   "value": -1.0962641724329216,
+   "low": -2.585429784701171,
+   "high": -0.0359921718608802,
+   "how": "one-year blocks"
+  },
+  {
+   "name": "Costco: last 8 quarters inside the 80% range",
+   "value": 1.0,
+   "low": 0.6755924351161198,
+   "high": 1.0,
+   "how": "8 quarters only"
+  }
+ ],
+ "luck": [
+  {
+   "name": "'learned' against 'recent growth'",
+   "p": 0.11918566177322926,
+   "reading": "t = -1.6 over 42 quarters"
+  }
+ ],
+ "attacks": [
+  {
+   "name": "Leave out 2020 and 2021",
+   "before": -1.0962641724329216,
+   "after": -0.6304315278632233,
+   "reading": "no pandemic"
+  },
+  {
+   "name": "Only 2020 and 2021",
+   "before": -1.0962641724329216,
+   "after": -3.185362384578441,
+   "reading": "only the pandemic"
+  },
+  {
+   "name": "Only Costco",
+   "before": -1.0962641724329216,
+   "after": -0.002798607026097827,
+   "reading": "one company can mislead"
+  }
+ ],
+ "decision": "Use 'recent growth' for the plan and spend the saved time on reasons for the gap: 'learned' made the typical miss 1.1 points larger.",
+ "predictions": [
+  {
+   "project": "19",
+   "question": "Costco sales, next quarter to be reported, $ billions",
+   "low": 73.2,
+   "high": 83.5,
+   "resolves": "2027-04-30",
+   "source": "Costco 10-Q or earnings release"
+  }
+ ]
+}

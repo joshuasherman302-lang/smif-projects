@@ -1,0 +1,75 @@
+{
+ "spec": {
+  "n": 1,
+  "title": "Earnings drift and tone engine",
+  "question": "After a company surprises investors, is the news priced in at once?",
+  "hard": "Every surprise uses only numbers filed by that day, across hundreds of announcements.",
+  "methods": [
+   "event study against the market",
+   "surprise scaled by its own history",
+   "bootstrap by calendar quarter",
+   "AI tone labels corrected with human ones (PPI)"
+  ],
+  "ai": "AI labels the tone of each sentence. Two people label 100, and prediction-powered inference removes the AI's bias before tone is allowed into the drift test."
+ },
+ "data_until": "2026-09-29",
+ "estimates": [
+  {
+   "name": "Surprise and first-day jump (rank link)",
+   "value": 0.08172082081378525,
+   "low": 0.01622486053340209,
+   "high": 0.15011892741510607,
+   "how": "redrawing whole quarters"
+  },
+  {
+   "name": "Surprise and 60-day drift (rank link)",
+   "value": -0.0027489879608703733,
+   "low": -0.09246855608561928,
+   "high": 0.07780383468047813,
+   "how": "redrawing whole quarters"
+  }
+ ],
+ "luck": [
+  {
+   "name": "jump, after paying for two tests",
+   "p": 0.0399002493765586,
+   "reading": "real"
+  },
+  {
+   "name": "drift, after paying for two tests",
+   "p": 0.9251870324189526,
+   "reading": "could be luck"
+  }
+ ],
+ "attacks": [
+  {
+   "name": "Drop the most helpful company",
+   "before": -0.0027489879608703733,
+   "after": 0.008153877436183503,
+   "reading": "without AAPL"
+  },
+  {
+   "name": "Only since 2022",
+   "before": -0.0027489879608703733,
+   "after": 0.08759315216035972,
+   "reading": "recent years"
+  },
+  {
+   "name": "Skip a week before trading",
+   "before": -0.0027489879608703733,
+   "after": 0.0026545702132779246,
+   "reading": "enter on day 7, not day 2"
+  }
+ ],
+ "decision": "Don't trade the drift: across 705 announcements its link with the surprise is -0.003, with p = 0.93 after paying for two tests.",
+ "predictions": [
+  {
+   "project": "01",
+   "question": "Royal Caribbean sales growth, Q4 2026 on Q4 2025, %",
+   "low": 3.8,
+   "high": 13.8,
+   "resolves": "2027-02-15",
+   "source": "Q4 2026 earnings release, form 8-K"
+  }
+ ]
+}

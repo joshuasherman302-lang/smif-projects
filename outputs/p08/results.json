@@ -1,0 +1,70 @@
+{
+ "spec": {
+  "n": 8,
+  "title": "Learning market maker and rates desk",
+  "question": "Can a trading policy that learns beat the textbook formula against informed customers?",
+  "hard": "The policy is trained on one set of days, then judged on 4,000 days it never saw, in worlds harsher than the one it learned in.",
+  "methods": [
+   "Avellaneda-Stoikov benchmark",
+   "cross-entropy policy search",
+   "bootstrapped zero curve and key-rate risk",
+   "principal components of 750 real curves"
+  ],
+  "ai": "The policy itself is the AI: it learns four numbers by trial and error. A language model is tested apart, on 120 trading puzzles whose exact answers the code knows."
+ },
+ "data_until": "2026-12-24",
+ "estimates": [
+  {
+   "name": "Learned policy less textbook, risk-adjusted $ a day",
+   "value": 0.3321090429588871,
+   "low": 0.30168327528145406,
+   "high": 0.3643167633237159,
+   "how": "4,000 unseen days"
+  },
+  {
+   "name": "Share of yield moves that are the whole curve shifting",
+   "value": 0.8615461700615881,
+   "low": 0.8411488811725698,
+   "high": 0.8806317220190696,
+   "how": "20-day blocks of 744 real days"
+  }
+ ],
+ "luck": [
+  {
+   "name": "Learned and textbook profits differ",
+   "p": 7.399223924459019e-155,
+   "reading": "4.43 against 4.00"
+  }
+ ],
+ "attacks": [
+  {
+   "name": "Twice as many informed customers",
+   "before": 0.3321090429588871,
+   "after": 0.25976910369403017,
+   "reading": "the policy wasn't warned"
+  },
+  {
+   "name": "Twice the price swings",
+   "before": 0.3321090429588871,
+   "after": 1.1312049262356285,
+   "reading": "a storm"
+  },
+  {
+   "name": "Customers half as keen",
+   "before": 0.3321090429588871,
+   "after": -0.0571901849460108,
+   "reading": "a quiet market"
+  }
+ ],
+ "decision": "Trade the learned policy in a normal market, and go back to the textbook when customers turn cautious: the edge then falls from $0.33 to -0.06 dollars a day.",
+ "predictions": [
+  {
+   "project": "08",
+   "question": "10-year Treasury yield on 29 January 2027, %",
+   "low": 4.81,
+   "high": 5.38,
+   "resolves": "2027-01-29",
+   "source": "US Treasury daily par yield curve"
+  }
+ ]
+}

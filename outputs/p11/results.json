@@ -1,0 +1,70 @@
+{
+ "spec": {
+  "n": 11,
+  "title": "News reader with guaranteed error limits",
+  "question": "How well can a model read financial news when the experts themselves disagree?",
+  "hard": "It is trained on easy sentences and judged on the ones that split the experts.",
+  "methods": [
+   "stacked word and character models",
+   "calibrated chances",
+   "conformal answer sets",
+   "power test: how strong must a signal be to be found?"
+  ],
+  "ai": "FinBERT, a general assistant and this small model sit the same exam. PPI then corrects each one's daily index, because a biased reader gives a biased trading signal."
+ },
+ "data_until": "2026-12-27",
+ "estimates": [
+  {
+   "name": "Score on sentences experts agree on (F1)",
+   "value": 0.8073831335286094,
+   "low": 0.7754893038795875,
+   "high": 0.8422726372588966,
+   "how": "862 unseen sentences"
+  },
+  {
+   "name": "Truth is inside the model's answer set",
+   "value": 0.9083526682134571,
+   "low": 0.8872373832434896,
+   "high": 0.9258444954631181,
+   "how": "promised 90%"
+  }
+ ],
+ "luck": [
+  {
+   "name": "Full model differs from the simple one",
+   "p": 0.3712980344710104,
+   "reading": "F1 0.81 against 0.81"
+  }
+ ],
+ "attacks": [
+  {
+   "name": "Sentences that split the experts",
+   "before": 0.8073831335286094,
+   "after": 0.4341979634068884,
+   "reading": "1390 disputed sentences"
+  },
+  {
+   "name": "Remove every letter e",
+   "before": 0.8073831335286094,
+   "after": 0.6673311065229689,
+   "reading": "messy text"
+  },
+  {
+   "name": "Coverage promise on disputed sentences",
+   "before": 0.9083526682134571,
+   "after": 0.6352517985611511,
+   "reading": "promises only hold for similar text"
+  }
+ ],
+ "decision": "Use the reader to sort news, not to trade: it scores 0.81 on clear sentences but 0.43 on the ones experts argue about.",
+ "predictions": [
+  {
+   "project": "11",
+   "question": "Nasdaq-100 fund (QQQ) closing price on 29 January 2027, $",
+   "low": 639.2,
+   "high": 738.4,
+   "resolves": "2027-01-29",
+   "source": "any price site, closing price"
+  }
+ ]
+}

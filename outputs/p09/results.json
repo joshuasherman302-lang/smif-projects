@@ -1,0 +1,95 @@
+{
+ "spec": {
+  "n": 9,
+  "title": "Volatility model tournament",
+  "question": "Which volatility forecast deserves trust, after paying for having tried six?",
+  "hard": "Every model is refitted each year on the past only, across 16 years and two crashes.",
+  "methods": [
+   "GARCH, GJR and fat tails",
+   "three-speed (HAR) model",
+   "forecast combination",
+   "Diebold-Mariano tests with Holm correction"
+  ],
+  "ai": "AI is tested as a code reviewer: 132 snippets, two-thirds with a planted bug such as seeing the future. It must catch them before it may review a member's work."
+ },
+ "data_until": "2026-10-30",
+ "estimates": [
+  {
+   "name": "Best model (GJR) against EWMA, loss saved",
+   "value": 0.08399708776356894,
+   "low": 0.051958262298372714,
+   "high": 0.1147334420763296,
+   "how": "21-day blocks"
+  },
+  {
+   "name": "Real risk divided by forecast risk",
+   "value": 1.0125169793471076,
+   "low": 0.9498088528699709,
+   "high": 1.071820732702658,
+   "how": "1.00 means honest on average"
+  }
+ ],
+ "luck": [
+  {
+   "name": "average differs from EWMA",
+   "p": 3.7493886840585347e-07,
+   "reading": "loss saved +0.0560"
+  },
+  {
+   "name": "GJR differs from EWMA",
+   "p": 5.680247976045734e-06,
+   "reading": "loss saved +0.0840"
+  },
+  {
+   "name": "21-day differs from EWMA",
+   "p": 7.535138246851977e-06,
+   "reading": "loss saved -0.0650"
+  },
+  {
+   "name": "GJR fat tails differs from EWMA",
+   "p": 1.3994375714417143e-05,
+   "reading": "loss saved +0.0786"
+  },
+  {
+   "name": "GARCH differs from EWMA",
+   "p": 3.067200066311047e-05,
+   "reading": "loss saved +0.0456"
+  },
+  {
+   "name": "HAR differs from EWMA",
+   "p": 0.9817390600664494,
+   "reading": "loss saved -0.0004"
+  }
+ ],
+ "attacks": [
+  {
+   "name": "Leave out 2020",
+   "before": 0.08399708776356894,
+   "after": 0.0841808291639089,
+   "reading": "one crash can't carry it"
+  },
+  {
+   "name": "Only 2022 and 2023",
+   "before": 0.08399708776356894,
+   "after": 0.0027611421671192215,
+   "reading": "a slow grind, not a crash"
+  },
+  {
+   "name": "Only calm days",
+   "before": 0.08399708776356894,
+   "after": 0.08146979660863994,
+   "reading": "is it useful in calm?"
+  }
+ ],
+ "decision": "Use 'GJR' for daily risk limits: it beat the industry's rule of thumb on 4,233 unseen days with p below 0.001 after paying for six tries.",
+ "predictions": [
+  {
+   "project": "09",
+   "question": "S&P 500 realized volatility in January 2027, % a year",
+   "low": 11.1,
+   "high": 30.1,
+   "resolves": "2027-01-29",
+   "source": "standard deviation of January's daily moves times square root of 252"
+  }
+ ]
+}

@@ -1,0 +1,70 @@
+{
+ "spec": {
+  "n": 18,
+  "title": "Live fraud desk with late answers",
+  "question": "How much money can a fraud model really save when it learns the truth hours late?",
+  "hard": "The clock runs forwards: every payment is scored with a model that knows only frauds already confirmed, and each alert costs money.",
+  "methods": [
+   "streaming evaluation with label delay",
+   "three-model blend",
+   "cost-based alerts",
+   "drift alarms and speed test"
+  ],
+  "ai": "AI acts as the investigator for 120 cases built from real payments, may look things up only through tools, and must justify 'block' or 'allow' with the evidence it opened."
+ },
+ "data_until": "2013-09-30",
+ "estimates": [
+  {
+   "name": "Share of fraud losses saved, after costs",
+   "value": 0.5354488810607814,
+   "low": 0.37459737891270956,
+   "high": 0.6821943337552004,
+   "how": "blocks of 200 payments"
+  },
+  {
+   "name": "Share of frauds caught",
+   "value": 0.8246445497630331,
+   "low": 0.767660546595185,
+   "high": 0.8700189811459652,
+   "how": "211 frauds on day two"
+  }
+ ],
+ "luck": [
+  {
+   "name": "Alerts find fraud more than random checks would",
+   "p": 0.0,
+   "reading": "754 alerts"
+  }
+ ],
+ "attacks": [
+  {
+   "name": "Shuffle time and test at random",
+   "before": 0.8027323235832647,
+   "after": 0.8170300353880906,
+   "reading": "average precision most projects report"
+  },
+  {
+   "name": "Answers arrive ten hours late, not four",
+   "before": 0.5354488810607814,
+   "after": 0.4983852048766664,
+   "reading": "slow investigators"
+  },
+  {
+   "name": "Leave out the largest 5% of frauds",
+   "before": 0.5354488810607814,
+   "after": 0.4938599929512284,
+   "reading": "is it one lucky catch?"
+  }
+ ],
+ "decision": "Run the desk: it saves 54% of fraud losses after paying for checks, but plan for anywhere from 37% to 68% because day two had only 211 frauds.",
+ "predictions": [
+  {
+   "project": "18",
+   "question": "Visa (V) closing price on 29 January 2027, $",
+   "low": 424.5,
+   "high": 485.7,
+   "resolves": "2027-01-29",
+   "source": "any price site, closing price"
+  }
+ ]
+}

@@ -1,0 +1,76 @@
+{
+ "spec": {
+  "n": 12,
+  "title": "Buyout engine that finds your walk-away price",
+  "question": "What is the most you could pay for Hackett and still earn 20% a year?",
+  "hard": "Two loans, a cash sweep, covenants and the US limit on interest deductions, in 20,000 futures drawn from the company's own swings.",
+  "methods": [
+   "sources and uses",
+   "senior loan with cash sweep and a junior loan that compounds",
+   "walk-away price solver",
+   "profit paths fitted to history"
+  ],
+  "ai": "One AI writes the case for the deal and another attacks it. Each number is traced to the model, and people mark 100 claims as supported or not."
+ },
+ "data_until": "2026-12-24",
+ "estimates": [
+  {
+   "name": "Return a year at a 30% premium",
+   "value": 0.040922469313343424,
+   "low": -0.23804499271300114,
+   "high": 0.21977783754438057,
+   "how": "20,000 futures"
+  },
+  {
+   "name": "Most we could pay for 20% a year, $m",
+   "value": 304.23106242104484,
+   "low": 295.675945028763,
+   "high": 318.3422835715489,
+   "how": "redrawing the futures"
+  }
+ ],
+ "luck": [
+  {
+   "name": "Has growth above 4% been more than chance?",
+   "p": 0.625,
+   "reading": "1 of 4 past years"
+  }
+ ],
+ "attacks": [
+  {
+   "name": "Borrow one turn less",
+   "before": 0.040922469313343424,
+   "after": 0.03500662456183834,
+   "reading": "less debt, safer"
+  },
+  {
+   "name": "Rates two points higher",
+   "before": 0.040922469313343424,
+   "after": 0.03599682210790567,
+   "reading": "dearer loan"
+  },
+  {
+   "name": "Sell for two turns less",
+   "before": 0.040922469313343424,
+   "after": -0.00040125762191278724,
+   "reading": "the real danger"
+  },
+  {
+   "name": "Add stock pay back to profit",
+   "before": 0.040922469313343424,
+   "after": 0.05168274946147,
+   "reading": "how sellers present it"
+  }
+ ],
+ "decision": "Pass at $479 million. Our walk-away price is $304 million, or about $9.25 a share against $12.51 today.",
+ "predictions": [
+  {
+   "project": "12",
+   "question": "Hackett total revenue, full year 2026, $m",
+   "low": 272,
+   "high": 292,
+   "resolves": "2027-03-10",
+   "source": "Hackett 10-K for 2026, total revenue"
+  }
+ ]
+}

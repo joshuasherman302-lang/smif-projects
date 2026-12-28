@@ -1,0 +1,70 @@
+{
+ "spec": {
+  "n": 14,
+  "title": "Private credit fund that fails together",
+  "question": "How safe is a fund of 40 loans when its borrowers suffer in the same recession?",
+  "hard": "Losses, recoveries and early repayments are linked through one economy, with fat tails, and the fund's own debt is layered on top.",
+  "methods": [
+   "t-copula default model",
+   "recoveries that fall when defaults rise",
+   "layers of risk (tranches)",
+   "expected shortfall with sampling error"
+  ],
+  "ai": "AI turns loan agreements into data: 120 clauses with exceptions and traps whose right answers are known. It must quote the exception, not just the rule."
+ },
+ "data_until": "2026-12-24",
+ "estimates": [
+  {
+   "name": "Loss in the worst 1% of futures",
+   "value": 0.4196907145493833,
+   "low": 0.40481598992386425,
+   "high": 0.42962272682528574,
+   "how": "40,000 futures"
+  },
+  {
+   "name": "Chance the fund loses money over five years",
+   "value": 0.0574,
+   "low": 0.050466191535556655,
+   "high": 0.064883395497474,
+   "how": "margin less losses"
+  }
+ ],
+ "luck": [
+  {
+   "name": "Sixteen or more defaults happen more than separate loans allow",
+   "p": 0.0,
+   "reading": "8.92% of futures"
+  }
+ ],
+ "attacks": [
+  {
+   "name": "Pretend the loans are separate",
+   "before": 0.4196907145493833,
+   "after": 0.147497571612325,
+   "reading": "the mistake of 2008"
+  },
+  {
+   "name": "Keep the link but use a bell curve",
+   "before": 0.4196907145493833,
+   "after": 0.3620609149888726,
+   "reading": "tails still matter"
+  },
+  {
+   "name": "Default rate doubles",
+   "before": 0.4196907145493833,
+   "after": 0.49576042089598316,
+   "reading": "a recession"
+  }
+ ],
+ "decision": "Lend, but size the fund for a 42% loss, not the 15% you get by treating each loan as separate.",
+ "predictions": [
+  {
+   "project": "14",
+   "question": "3-month Treasury yield on 29 January 2027, %",
+   "low": 4.22,
+   "high": 4.56,
+   "resolves": "2027-01-29",
+   "source": "US Treasury daily par yield curve"
+  }
+ ]
+}

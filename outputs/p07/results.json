@@ -1,0 +1,96 @@
+{
+ "spec": {
+  "n": 7,
+  "title": "Quality-of-earnings screen against every US filer",
+  "question": "Which warning signs in MasTec's accounts have really predicted worse profits elsewhere?",
+  "hard": "Each red flag must first prove itself on thousands of companies before it may accuse one.",
+  "methods": [
+   "cross-section of all SEC filers",
+   "next-year test of every flag",
+   "robust regression",
+   "Holm correction for testing five flags"
+  ],
+  "ai": "AI extracts risks with exact quotes, a second AI attacks each one, and code rejects any quote that isn't in the filing. People mark 100 sentences for risk type."
+ },
+ "data_until": "2026-12-24",
+ "estimates": [
+  {
+   "name": "'profit above cash': extra fall in profit next year, points",
+   "value": 5.446025029408485,
+   "low": 4.859548244049886,
+   "high": 6.131851768648554,
+   "how": "16,047 company-years"
+  },
+  {
+   "name": "MasTec's goodwill, share of filers below it",
+   "value": 0.7238834951456311,
+   "low": 0.7038834951456311,
+   "high": 0.7438834951456311,
+   "how": "sampling error of a rank"
+  }
+ ],
+ "luck": [
+  {
+   "name": "profit above cash",
+   "p": 1.1173020274620057e-71,
+   "reading": "worst fifth fell +5.4 points more"
+  },
+  {
+   "name": "assets swelling",
+   "p": 8.21124146945358e-30,
+   "reading": "worst fifth fell +3.5 points more"
+  },
+  {
+   "name": "customers paying slower",
+   "p": 5.184146905465938e-27,
+   "reading": "worst fifth fell -5.2 points more"
+  },
+  {
+   "name": "thin equity",
+   "p": 1.3660205272619354e-11,
+   "reading": "worst fifth fell -2.1 points more"
+  },
+  {
+   "name": "goodwill heavy",
+   "p": 0.27349134198578395,
+   "reading": "worst fifth fell +0.3 points more"
+  }
+ ],
+ "attacks": [
+  {
+   "name": "Compare only firms equally profitable today",
+   "before": 5.446025029408485,
+   "after": 5.253154667031694,
+   "reading": "removes the 'good year fades' explanation"
+  },
+  {
+   "name": "Drop companies with extreme profits",
+   "before": 5.446025029408485,
+   "after": 3.278461409159318,
+   "reading": "typical firms"
+  },
+  {
+   "name": "Only the latest year",
+   "before": 5.446025029408485,
+   "after": 4.8413268512823455,
+   "reading": "2024 to 2025"
+  },
+  {
+   "name": "Only the earliest year",
+   "before": 5.446025029408485,
+   "after": 5.268746753838176,
+   "reading": "2021 to 2022"
+  }
+ ],
+ "decision": "The accounts don't stop the deal: MasTec is not in the worst fifth on any of the 2 flags that proved themselves on other companies. Look at customers and contracts next.",
+ "predictions": [
+  {
+   "project": "07",
+   "question": "MasTec revenue for full year 2026, $ billions",
+   "low": 16.9,
+   "high": 18.2,
+   "resolves": "2027-03-05",
+   "source": "MasTec 10-K for 2026"
+  }
+ ]
+}

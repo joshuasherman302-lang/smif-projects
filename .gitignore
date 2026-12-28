@@ -1,0 +1,12 @@
+data/
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.hypothesis/
+.remember/
+.claude/
+.env
+.DS_Store
+# answer keys and marking sheets: made on your own computer, never uploaded
+outputs/*/marking/

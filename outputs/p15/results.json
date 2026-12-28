@@ -1,0 +1,70 @@
+{
+ "spec": {
+  "n": 15,
+  "title": "Miami home pricing with fair, guaranteed ranges",
+  "question": "Can a model price homes in areas it has never seen, without overcharging cheaper ones?",
+  "hard": "Whole neighbourhoods are hidden, every price comes with a tested range, and it must pass the fairness test that tax assessors use.",
+  "methods": [
+   "spatial cross-validation",
+   "stacking trees, neighbours and a line",
+   "conformal price ranges",
+   "price-related bias (PRB) test"
+  ],
+  "ai": "AI reads 120 rental ads with traps, such as 'was $3,900, now $3,650', into clean data. The right answers are known, so its error rate has no excuses."
+ },
+ "data_until": "2026-09-30",
+ "estimates": [
+  {
+   "name": "Typical error in areas never seen",
+   "value": 0.08724654938224552,
+   "low": 0.07884320818166599,
+   "high": 0.09663399882083408,
+   "how": "redrawing 90 areas"
+  },
+  {
+   "name": "Real price is inside the 90% range",
+   "value": 0.874709023688895,
+   "low": 0.835984923056714,
+   "high": 0.9041704837483389,
+   "how": "areas held out twice; neighbours count once in 20"
+  }
+ ],
+ "luck": [
+  {
+   "name": "Model treats cheap and dear homes differently (PRB)",
+   "p": 1.4942671945254447e-36,
+   "reading": "ratio moves -3.2% each time price doubles; assessors allow 5%"
+  }
+ ],
+ "attacks": [
+  {
+   "name": "Let it see the neighbours",
+   "before": 0.08724654938224552,
+   "after": 0.0682775742500209,
+   "reading": "the score most projects report"
+  },
+  {
+   "name": "Straight line only",
+   "before": 0.08724654938224552,
+   "after": 0.1647375229247227,
+   "reading": "is the hard model worth it?"
+  },
+  {
+   "name": "Range on the cheapest quarter of homes",
+   "before": 0.874709023688895,
+   "after": 0.8113968734241049,
+   "reading": "a promise for all isn't a promise for each"
+  }
+ ],
+ "decision": "Use the model to shortlist homes, not to set an offer: in a new area it is typically off by 9%, and its 90% range is about 29% above and 23% below.",
+ "predictions": [
+  {
+   "project": "15",
+   "question": "Miami house price index, Q4 2026 on Q4 2025, %",
+   "low": 1.2,
+   "high": 6.2,
+   "resolves": "2027-02-26",
+   "source": "FHFA metro index, Miami-Miami Beach-Kendall"
+  }
+ ]
+}

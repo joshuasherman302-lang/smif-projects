@@ -1,0 +1,76 @@
+{
+ "spec": {
+  "n": 4,
+  "title": "Comparable companies with every peer group tried",
+  "question": "What is Norwegian worth, and how much of that depends on the peers you picked?",
+  "hard": "It prices Norwegian under thousands of peer groups, then lets growth, margin and debt explain the differences.",
+  "methods": [
+   "last four quarters",
+   "outside owners and all shares in enterprise value",
+   "every peer group of 3 to 6 firms",
+   "ridge regression left-one-out"
+  ],
+  "ai": "An AI agent proposes peers using only a lookup tool. It is judged on 120 pairs marked by two people, and on whether its peers predict held-out multiples better than industry codes."
+ },
+ "data_until": "2026-12-24",
+ "estimates": [
+  {
+   "name": "Norwegian per share, all peer groups",
+   "value": 18.163917344188718,
+   "low": 1.2865142239792147,
+   "high": 49.684462215971806,
+   "how": "2,431 peer groups"
+  },
+  {
+   "name": "Chance a peer group calls it cheap",
+   "value": 0.4290415466886055,
+   "low": 0.28509392559950375,
+   "high": 0.5780493145800892,
+   "how": "treating 40 groups as independent"
+  }
+ ],
+ "luck": [
+  {
+   "name": "Growth, margin and debt explain multiples",
+   "p": 0.3442622950819672,
+   "reading": "typical miss 46%, against 39% for a plain median"
+  }
+ ],
+ "attacks": [
+  {
+   "name": "Use only Carnival",
+   "before": 18.163917344188718,
+   "after": 16.287458216900404,
+   "reading": "the closest business"
+  },
+  {
+   "name": "Use only Royal Caribbean",
+   "before": 18.163917344188718,
+   "after": 49.684462215971806,
+   "reading": "the best run"
+  },
+  {
+   "name": "Let growth, margin and debt set the multiple",
+   "before": 18.163917344188718,
+   "after": 22.877620267747186,
+   "reading": "regression"
+  },
+  {
+   "name": "Use last year's accounts",
+   "before": 16.287458216900404,
+   "after": 17.43522756847637,
+   "reading": "stale data"
+  }
+ ],
+ "decision": "Norwegian: no clear mispricing. At $18.45 it is cheap in 43% of peer groups, and worth $16 at the price level of Carnival.",
+ "predictions": [
+  {
+   "project": "04",
+   "question": "Norwegian revenue for full year 2026, $ billions",
+   "low": 10.01,
+   "high": 10.47,
+   "resolves": "2027-03-05",
+   "source": "Norwegian 10-K for 2026"
+  }
+ ]
+}

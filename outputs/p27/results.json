@@ -1,0 +1,76 @@
+{
+ "spec": {
+  "n": 27,
+  "title": "Reconciliation engine and fund price control",
+  "question": "Which differences between our books and the bank's matter, and is today's price safe to publish?",
+  "hard": "Names are misspelled, trades arrive in pieces and splits are missed. The engine must match them all and then decide whether the fund's price can go out.",
+  "methods": [
+   "best overall matching (assignment problem)",
+   "grouped trades",
+   "mutation testing of every rule",
+   "price error against the industry's half-cent limit"
+  ],
+  "ai": "AI explains each break and names the document that would prove it. Rules decide first, AI may only choose from allowed causes, and 120 breaks with known causes score it."
+ },
+ "data_until": "2026-12-27",
+ "estimates": [
+  {
+   "name": "Breaks found and named correctly",
+   "value": 1.0,
+   "low": 0.9894419431113064,
+   "high": 1.0,
+   "how": "360 planted breaks in 30 days"
+  },
+  {
+   "name": "False alarms for each 1,000 lines",
+   "value": 0.0,
+   "low": 0.0,
+   "high": 0.7996639467858654,
+   "how": "4,800 lines"
+  }
+ ],
+ "luck": [
+  {
+   "name": "Naming causes beats guessing",
+   "p": 7.337529526693594e-281,
+   "reading": "six causes, so guessing is right 17% of the time"
+  }
+ ],
+ "attacks": [
+  {
+   "name": "Two mistakes on one holding",
+   "before": 1.0,
+   "after": 0.0,
+   "reading": "it names only the first, so a person must reopen each one"
+  },
+  {
+   "name": "Four times as many breaks in a day",
+   "before": 1.0,
+   "after": 1.0,
+   "reading": "a very bad day"
+  },
+  {
+   "name": "Match on exact spelling only",
+   "before": 1.0,
+   "after": 0.26249999999999996,
+   "reading": "share of names that even line up"
+  },
+  {
+   "name": "Days with nothing wrong: alarms",
+   "before": 0.0,
+   "after": 0.0,
+   "reading": "twenty clean days"
+  }
+ ],
+ "decision": "Hold the price whenever the gap is above 0.5%: that happened on 93% of our invented test days, and the engine named 100% of the causes without help.",
+ "predictions": [
+  {
+   "project": "27",
+   "question": "1-year Treasury yield on 29 January 2027, %",
+   "low": 4.53,
+   "high": 5.0,
+   "resolves": "2027-01-29",
+   "source": "US Treasury daily par yield curve"
+  }
+ ]
+}

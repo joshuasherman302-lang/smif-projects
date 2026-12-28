@@ -1,0 +1,70 @@
+{
+ "spec": {
+  "n": 2,
+  "title": "Default-distance ratings desk",
+  "question": "Which travel and Florida companies could stop paying their debts, and how sure can you be?",
+  "hard": "It treats shares as an option on the company, solving two equations at once for each firm.",
+  "methods": [
+   "Merton structural model",
+   "block bootstrap of daily returns",
+   "stress that moves price and risk together",
+   "check against interest coverage"
+  ],
+  "ai": "AI reads debt and liquidity sentences as good or bad for a lender. It is scored against two people, then its label is tested for whether it adds anything beyond the numbers."
+ },
+ "data_until": "2026-12-24",
+ "estimates": [
+  {
+   "name": "Norwegian: distance to default",
+   "value": 2.125545998129123,
+   "low": 1.8354704072000565,
+   "high": 2.4403594429122393,
+   "how": "10-day blocks of returns"
+  },
+  {
+   "name": "Next weakest firm (MTZ)",
+   "value": 2.9157889130277357,
+   "low": 2.3509598258505524,
+   "high": 3.580822378714538,
+   "how": "same"
+  }
+ ],
+ "luck": [
+  {
+   "name": "Shares and accounts rank the firms alike",
+   "p": 0.3793103448275862,
+   "reading": "rank link only 0.25 across 15 firms: never rely on one of them"
+  }
+ ],
+ "attacks": [
+  {
+   "name": "Norwegian's shares fall 30%",
+   "before": 2.125545998129123,
+   "after": 2.0170190484345407,
+   "reading": "price only"
+  },
+  {
+   "name": "Fall 30% and risk doubles",
+   "before": 2.125545998129123,
+   "after": 0.5238392585951208,
+   "reading": "how crises really arrive"
+  },
+  {
+   "name": "Debt is 20% higher than reported",
+   "before": 2.125545998129123,
+   "after": 2.0663900582411796,
+   "reading": "hidden leases or guarantees"
+  }
+ ],
+ "decision": "Lend to Norwegian only with security: its distance to default is 2.1, and a 30% share fall with doubled risk takes it to 0.5.",
+ "predictions": [
+  {
+   "project": "02",
+   "question": "Norwegian operating profit divided by interest, full year 2026",
+   "low": 1.55,
+   "high": 2.32,
+   "resolves": "2027-03-05",
+   "source": "Norwegian 10-K for 2026"
+  }
+ ]
+}

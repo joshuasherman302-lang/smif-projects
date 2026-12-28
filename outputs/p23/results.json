@@ -1,0 +1,70 @@
+{
+ "spec": {
+  "n": 23,
+  "title": "Tax engine checked against an independent one",
+  "question": "Can you prove tax code is right, then use it to find what a law change costs?",
+  "hard": "It must agree with an outside model on thousands of random households, not on five examples.",
+  "methods": [
+   "differential testing",
+   "property-based tests",
+   "search for the worst tax cliffs",
+   "company tax-rate bridge"
+  ],
+  "ai": "AI must turn 120 plain-English family situations into the right inputs. The engine then computes the tax, so a wrong answer can only be a reading mistake."
+ },
+ "data_until": "2026-12-27",
+ "estimates": [
+  {
+   "name": "Average saving if the deduction rises by $3,900",
+   "value": 678.68889,
+   "low": 672.7852253249999,
+   "high": 684.5479779875,
+   "how": "20,000 made-up earners"
+  },
+  {
+   "name": "Top fifth's saving divided by bottom fifth's",
+   "value": 8.797242348611524,
+   "low": 8.437509282106147,
+   "high": 9.223006437088541,
+   "how": "same earners"
+  }
+ ],
+ "luck": [
+  {
+   "name": "High earners gain more than low earners",
+   "p": 0.0,
+   "reading": "each extra dollar is worth more to them"
+  }
+ ],
+ "attacks": [
+  {
+   "name": "Forget to double brackets for couples",
+   "before": 678.68889,
+   "after": 612.4503930000001,
+   "reading": "treat everyone as single"
+  },
+  {
+   "name": "Use last year's deduction",
+   "before": 9482.3135,
+   "after": 9537.905460000002,
+   "reading": "the usual AI mistake"
+  },
+  {
+   "name": "Tax all income at the top bracket reached",
+   "before": 9482.3135,
+   "after": 12729.5495,
+   "reading": "the myth that a raise can cost you"
+  }
+ ],
+ "decision": "A $3,900 higher deduction would save the average earner $679, but the top fifth gets 8.8 times what the bottom fifth gets, so a credit would help low earners more.",
+ "predictions": [
+  {
+   "project": "23",
+   "question": "Watsco effective tax rate for full year 2026, %",
+   "low": 18.8,
+   "high": 21.8,
+   "resolves": "2027-03-01",
+   "source": "Watsco 10-K for 2026"
+  }
+ ]
+}
